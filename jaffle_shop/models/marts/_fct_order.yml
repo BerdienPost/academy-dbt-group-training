@@ -1,0 +1,22 @@
+models:
+  - name: fct_order
+    description: "Order facts"
+    columns:
+      - name: order_id
+        data_type: number
+        description: "numeric order id - one row per order"
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        data_type: number
+        description: "numeric customer id"
+        data_tests:
+          - not_null
+          - relationships:
+                  to: source('jaffle_shop', 'dim_customer')
+                  field: customer_id
+
+      - name: payment_amount
+        data_type: number
+        description: "amount from payment"

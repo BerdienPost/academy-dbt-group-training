@@ -1,0 +1,22 @@
+sources:
+  - name: stripe
+    description: This data sometimes lags on the weekends
+    database: raw
+    schema: stripe
+    tables:
+      - name: payments
+        description: One row represents a payment. orders can be split over several payments. 
+        identifier: payment
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+          - name: paymentmethod
+            data_tests:
+              - accepted_values:
+                  values:
+                    - credit_card
+                    - bank_transfer
+                    - coupon
+                    - gift_card

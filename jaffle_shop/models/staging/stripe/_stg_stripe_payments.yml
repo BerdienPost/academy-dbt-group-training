@@ -1,0 +1,8 @@
+models:
+  - name: stg_stripe_payments
+    description: Each row represents 1 payment
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null

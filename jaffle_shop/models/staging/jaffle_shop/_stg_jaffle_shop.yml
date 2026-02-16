@@ -1,0 +1,17 @@
+models:
+  - name: stg_jaffle_shop_customers
+    description: Each row represents 1 customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_jaffle_shop_orders
+    description: Each row represents 1 order
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: "{{ doc('order_status') }}"

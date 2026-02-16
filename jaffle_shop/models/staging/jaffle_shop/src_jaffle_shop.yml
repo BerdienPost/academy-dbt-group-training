@@ -5,5 +5,35 @@ sources:
     tables:
       - name: customers
         identifier: customers
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
       - name: orders
+        description: In this table each row represents one order
+        config:
+          freshness: # make this a little more strict
+            warn_after: {count: 6, period: hour}
+            error_after: {count: 12, period: hour}
         identifier: orders
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+          - name: status
+            description: "{{ doc('order_status') }}"
+            data_tests:
+              - accepted_values: 
+                  values:
+                    - completed
+                    - placed
+                    - shipped
+                    - returned
+                    - return_pending
+          - name: user_id
+            data_tests:
+              - relationships:
+                  to: source('jaffle_shop', 'customers')
+                  field: id
