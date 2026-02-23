@@ -33,16 +33,6 @@ customer_orders as (
 
 ),
 
-order_amount as
-(
-    select
-        order_id,
-        sum(amount) as total_payments
-    from orders
-    WHERE status != 'fail'
-
-),
-
 final as (
 
     select
