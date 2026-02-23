@@ -26,6 +26,9 @@ clean-targets:         # directories to be removed by `dbt clean`
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
+vars:
+  payment_method_list: ['credit_card', 'coupon', 'bank_transfer', 'gift_card']
+  
 # In this example config, we tell dbt to build all models in the example/
 # directory as views. These settings can be overridden in the individual model
 # files using the `{{ config(...) }}` macro.
@@ -34,5 +37,9 @@ models:
     # Config indicated by + and applies to all files under models/example/
     staging:
       +materialized: view
+      +tags: "staging"
     marts:
       +materialized: table
+
+on-run-end:
+  - "{{ dbt_artifacts.upload_results(results) }}"

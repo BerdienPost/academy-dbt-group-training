@@ -4,4 +4,8 @@ models:
       - name: customer_id
         data_tests:
           - unique
-          - not_null
+          - not_null:
+              default_value: 0
+      - name: name_sk
+        data_tests:
+          - unique

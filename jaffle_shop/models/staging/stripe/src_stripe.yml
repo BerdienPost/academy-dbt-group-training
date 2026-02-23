@@ -7,3 +7,10 @@ sources:
       - name: payments
         identifier: payment
         description: "One row represents a payment. Orders can be split over different types of payment."
+        columns:
+          - name: amount
+            data_tests:
+              - greater_than_0_or_equal
+              - dbt_expectations.expect_column_values_to_be_between:
+                  min_value: 0
+                  max_value: 5000

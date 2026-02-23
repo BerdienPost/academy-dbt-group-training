@@ -1,9 +1,14 @@
 models:
   - name: dim_customers
     description: One row represents a customer.
+    data_tests:
+      - dbt_utils.expression_is_true:
+          expression: "number_of_orders >= 0"
+          expression: "most_recent_order_date >= first_order_date"
     columns:
       - name: customer_id
         description: This is the primary key.
         data_tests:
           - unique
-          - not_null
+          - not_null:
+              default_value: 0

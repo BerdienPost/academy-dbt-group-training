@@ -8,7 +8,9 @@ sources:
         columns:
           - name: id
             data_tests:
-              - not_null
+              - not_null:
+                  default_value: -99
+              - accepted_null_values
               - unique:
                   config:
                     tags: ['lucys_special_tag']
